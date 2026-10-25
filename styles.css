@@ -1090,3 +1090,16 @@ body.chaos-on .hero-nose-button::before { border-color: var(--green); box-shadow
   .simple-home .sound-volume-control output { display:block; font-size:.75rem; color:var(--muted); }
   .simple-home .sound-prompt:not(.collapsed) .sound-progress { grid-column:1 / -1; grid-row:3; }
 }
+
+/* Equal live-platform choices: the show is the primary action. */
+.live-choice-label { margin:0 0 12px; color:var(--paper); font-size:.9rem; font-weight:800; }
+.simple-home .platform-choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; width:100%; }
+.simple-home .platform-choices .button { min-width:0; width:100%; min-height:48px; padding:14px 12px; justify-content:center; font-size:15px; letter-spacing:0; }
+.simple-home .hero-actions + .hero-secondary { display:inline-flex; margin-top:18px; }
+.simple-home .live-channel-note { margin-top:20px; color:var(--muted); font-size:.9rem; line-height:1.6; }
+.simple-home .social-live { background:linear-gradient(135deg,#4b1736,#21121e); border:1px solid var(--line); }
+.simple-home .social-live .social-platform { font-size:clamp(2.7rem,4.2vw,4.8rem); }
+.social-live-choices { display:grid; width:100%; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:20px; }
+.social-live-choices a { min-width:0; min-height:44px; padding:12px 7px; border:1px solid rgba(255,255,255,.5); border-radius:8px; text-align:center; font-size:13px; font-weight:800; }
+.social-live-choices a:hover { background:rgba(255,255,255,.12); }
+@media(max-width:420px) { .simple-home .platform-choices .button { padding-inline:8px; font-size:14px; } }

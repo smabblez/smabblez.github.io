@@ -6,7 +6,7 @@ Read this file and `site.config.js` before editing. This project is intentionall
 
 Grow the Smabblez creator brand. The page should funnel visitors in this order:
 
-1. Follow or watch Smabblez live on Twitch.
+1. Choose Twitch, Kick, or YouTube to watch Smabblez live, with equal prominence.
 2. Follow `@Smabblez` on TikTok for short-form content.
 3. Join Discord and become part of the recurring community.
 
@@ -18,6 +18,7 @@ The live-show differentiator is audience control: Smabblez uses jumpscares, rede
 
 - Website display name: `Smabblez`
 - Twitch channel: `https://www.twitch.tv/smabblez`
+- Kick channel: `https://kick.com/smabblez`
 - TikTok: `https://www.tiktok.com/@Smabblez`
 - Discord: `https://discord.gg/5edKN6cw2K`
 - Spotify artist page: `https://open.spotify.com/artist/1JiqQUYL0EA1h3jVQIRQtg`

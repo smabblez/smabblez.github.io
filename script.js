@@ -43,37 +43,37 @@ if (twitchFrame && twitchPlayerHost) {
   const twitchStateContent = {
     loading: {
       label: 'MY TWITCH // CHECKING THE TENT',
-      kicker: 'Checking live status',
+      kicker: 'Twitch live status',
       title: 'CHECKING THE TENT.<br><em>THE SHOW IS ONE CLICK AWAY.</em>',
-      copy: 'Checking Twitch now. While we do, follow the channel or catch the latest broadcast.',
-      status: 'Checking whether the show is live…'
+      copy: 'This preview checks Twitch only. Choose Twitch, Kick, or YouTube above to open your preferred channel.',
+      status: 'Checking Twitch live status…'
     },
     ready: {
       label: 'MY TWITCH // CHECKING THE TENT',
       kicker: 'Player ready',
       title: 'CHECKING THE TENT.<br><em>THE SHOW IS ONE CLICK AWAY.</em>',
       copy: 'The player is ready and Twitch is reporting the channel status now.',
-      status: 'Checking whether the show is live…'
+      status: 'Checking Twitch live status…'
     },
     online: {
       label: 'MY TWITCH // LIVE NOW',
       kicker: 'Live now',
       title: 'THE TENT IS OPEN.<br><em>JOIN THE CHAOS.</em>',
-      copy: 'Smabblez is live now.',
-      status: 'Smabblez is live now.'
+      copy: 'Smabblez is live on Twitch now.',
+      status: 'Smabblez is live on Twitch now.'
     },
     offline: {
       label: 'MY TWITCH // BETWEEN SHOWS',
       kicker: 'Between shows',
       title: 'MISSED THE LIVE CHAOS?<br><em>WATCH THE LATEST SHOW.</em>',
-      copy: 'Catch the newest broadcast, then follow on Twitch so you know when chat gets control again.',
-      status: 'Smabblez is offline right now. The latest broadcast and clips are ready above.'
+      copy: 'Twitch is between shows. You can check Kick or YouTube above, or catch a Twitch replay here.',
+      status: 'Twitch is offline right now. This preview does not check Kick or YouTube.'
     },
     fallback: {
       label: 'MY TWITCH // PLAYER UNAVAILABLE',
       kicker: 'Player unavailable',
       title: 'THE PLAYER MISSED ITS CUE.<br><em>TWITCH IS ONE CLICK AWAY.</em>',
-      copy: 'Open Twitch directly for the live show, the latest broadcast, and the best clips.',
+      copy: 'Choose Twitch, Kick, or YouTube above. Each channel shows its own current status.',
       status: 'The embedded player could not load.'
     }
   };

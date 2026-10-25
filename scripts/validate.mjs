@@ -148,6 +148,7 @@ check(index.includes('href="https://www.twitch.tv/smabblez/clips?range=all"') &&
 check(index.includes('href="https://www.youtube.com/@Smabblez/shorts"') && index.includes('data-content="youtubeShorts"'), 'Homepage must expose the configured YouTube Shorts URL.');
 const configuredMediaKitLinks = [
   ['data-social', 'twitch', config?.socials?.twitch],
+  ['data-social', 'kick', config?.socials?.kick],
   ['data-social', 'tiktok', config?.socials?.tiktok],
   ['data-social', 'discord', config?.socials?.discord],
   ['data-social', 'spotify', config?.socials?.spotify],
@@ -162,7 +163,7 @@ configuredMediaKitLinks.forEach(([attribute, label, href]) => {
 const mediaKitJsonLd = [...mediaKit.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)]
   .map(([, block]) => { try { return JSON.parse(block); } catch { return null; } })
   .find((block) => block?.['@type'] === 'ProfilePage');
-const profileSocialKeys = ['twitch', 'tiktok', 'spotify', 'youtube'];
+const profileSocialKeys = ['twitch', 'kick', 'tiktok', 'spotify', 'youtube'];
 check(profileSocialKeys.every((key) => mediaKitJsonLd?.mainEntity?.sameAs?.includes(config?.socials?.[key])), 'Media-kit ProfilePage sameAs URLs must match configured social profiles.');
 check(config?.community?.discordInviteCode === '5edKN6cw2K', 'Discord live-preview invite code is missing.');
 check(scriptSource.includes('utm_source') && scriptSource.includes('referrerOrigin') && scriptSource.includes('attribution'), 'Conversion analytics attribution is missing.');
@@ -202,7 +203,7 @@ check(indexablePages.every((page) => { const levels = headingLevels(read(page));
 check(indexablePages.every((page) => imagesHaveAlt(read(page))), 'Every public-page image must declare an alt attribute, including an explicit empty value for decoration.');
 check(indexablePages.every((page) => blankTargetsHaveRel(read(page))), 'Every target-blank link must include noopener protection.');
 check(indexablePages.every((page) => trackedOutboundLinksPreserveReferral(read(page))), 'Tracked outbound links must preserve privacy-safe origin referral attribution; do not add noreferrer.');
-check(index.includes('<title>Smabblez | Interactive Twitch Streamer & GTA RP Creator</title>'), 'Homepage SEO title is missing.');
+check(index.includes('<title>Smabblez | Interactive Streamer & GTA RP Creator</title>'), 'Homepage SEO title is missing.');
 check(index.includes('<link rel="canonical" href="https://smabblez.github.io/">'), 'Homepage canonical URL is missing.');
 check(index.includes('"@type": "ProfilePage"') && index.includes('"mainEntity"'), 'Homepage ProfilePage structured data is missing.');
 check(index.includes('"@type": "WebSite"') && index.includes('"@id": "https://smabblez.github.io/#website"') && index.includes('"publisher": { "@id": "https://smabblez.github.io/#smabblez" }'), 'Homepage WebSite identity graph is missing or disconnected.');
@@ -213,16 +214,16 @@ check(index.includes('name="twitter:image"') && index.includes('property="og:ima
 check(mediaKit.includes('<link rel="canonical" href="https://smabblez.github.io/media-kit.html">'), 'Media-kit canonical URL is missing.');
 check(mediaKit.includes('class="kit-brief"') && (mediaKit.match(/class="kit-brief"/g) || []).length === 1, 'Media-kit collaboration brief checklist is missing.');
 check(mediaKit.includes('data-print-kit') && mediaKit.includes('src="media-kit.js?v=20260723b"') && !mediaKit.includes('onclick="window.print()"'), 'Media-kit print control must use the dedicated accessible script.');
-check(mediaKit.includes('styles.css?v=20260923a') && mediaKit.includes('src="assets/emotes/hype.webp" width="1024" height="1044"') && styles.includes('.kit-portrait { min-width:0; width:100%; }') && styles.includes('.kit-portrait img { width:min(110%,680px); height:auto; max-height:680px; object-fit:contain; object-position:center bottom; }') && styles.includes('.kit-portrait img { width:100%; max-width:100%; }'), 'Media-kit portrait must preserve the source-art aspect ratio, stay inside the mobile grid, and ship with a fresh stylesheet cache key.');
+check(mediaKit.includes('styles.css?v=20261025a') && mediaKit.includes('src="assets/emotes/hype.webp" width="1024" height="1044"') && styles.includes('.kit-portrait { min-width:0; width:100%; }') && styles.includes('.kit-portrait img { width:min(110%,680px); height:auto; max-height:680px; object-fit:contain; object-position:center bottom; }') && styles.includes('.kit-portrait img { width:100%; max-width:100%; }'), 'Media-kit portrait must preserve the source-art aspect ratio, stay inside the mobile grid, and ship with a fresh stylesheet cache key.');
 check(mediaKit.includes('data-copy-kit') && mediaKit.includes('id="kit-copy-status"') && mediaKit.includes('aria-live="polite"'), 'Media-kit must expose an accessible copy-link handoff status.');
 check(mediaKitSource.includes('navigator.clipboard') && mediaKitSource.includes("execCommand('copy')") && mediaKitSource.includes('data-copy-kit'), 'Media-kit copy-link control must include Clipboard API and legacy fallback behavior.');
 check(mediaKit.includes('href="#kit-contact"') && mediaKit.includes('id="kit-contact"'), 'Media-kit must expose an above-the-fold path to collaboration contact.');
-check(mediaKit.includes('"description": "Smabblez is an interactive Twitch streamer, GTA RP creator, musician, performer, and community builder."') && mediaKit.includes('"jobTitle": "Interactive Twitch streamer, GTA RP creator, musician, performer, and community builder"') && config.seo.profileImages.every((image) => mediaKit.includes(`"${image}"`)), 'Media-kit profile identity must expose verified creator positioning and multi-ratio image data.');
+check(mediaKit.includes('"description": "Smabblez is an interactive streamer, GTA RP creator, musician, performer, and community builder."') && mediaKit.includes('"jobTitle": "Interactive streamer, GTA RP creator, musician, performer, and community builder"') && config.seo.profileImages.every((image) => mediaKit.includes(`"${image}"`)), 'Media-kit profile identity must expose verified creator positioning and multi-ratio image data.');
 check(mediaKit.includes('https://www.twitch.tv/smabblez/clips?range=all') && mediaKit.includes('https://www.youtube.com/@Smabblez/shorts'), 'Media-kit official channels must include verified clip destinations.');
-check(['twitch', 'tiktok', 'discord', 'spotify', 'youtube'].every((label) => mediaKit.includes(`data-social="${label}"`)), 'Media-kit platform and contact links must carry explicit analytics labels.');
+check(['twitch', 'kick', 'tiktok', 'discord', 'spotify', 'youtube'].every((label) => mediaKit.includes(`data-social="${label}"`)), 'Media-kit platform and contact links must carry explicit analytics labels.');
 check(styles.includes('.kit-nav { order:3;width:100%;justify-content:center;flex-wrap:wrap;column-gap:12px;row-gap:8px;'), 'Media-kit mobile navigation must wrap so every collaboration route remains reachable.');
 check(existsSync(join(root, 'media-kit.js')) && readFileSync(join(root, 'scripts', 'build-site.mjs'), 'utf8').includes("'media-kit.js'"), 'Media-kit behavior script must be included in the deployment artifact.');
-check(about.includes('<title>About Smabblez | Interactive Twitch Streamer & GTA RP Creator</title>'), 'About-page SEO title is missing.');
+check(about.includes('<title>About Smabblez | Interactive Streamer & GTA RP Creator</title>'), 'About-page SEO title is missing.');
 check(about.includes('<link rel="canonical" href="https://smabblez.github.io/about.html">') && about.includes('id="about-page-title"'), 'About-page canonical URL or H1 is missing.');
 check(about.includes('"@type": "AboutPage"') && about.includes('https://www.twitch.tv/smabblez'), 'About-page structured identity is incomplete.');
 check(about.includes('href="gta-rp.html"') && about.includes('href="music.html"'), 'About page must link to the dedicated GTA RP and music pages.');
@@ -269,9 +270,15 @@ check(index.includes('class="cursor-nose"'), 'Nose cursor is missing.');
 check(index.includes('data-honk') && !index.includes('data-chaos-toggle'), 'Chaos Mode must be merged into the hero nose control.');
 check(index.includes('data-normal-src="assets/emotes/hype.webp"') && index.includes('data-chaos-src="assets/emotes/evil.webp"') && !index.includes('data-honk-label'), 'Hero nose must switch between distinct verified emotes without a floating label.');
 check(scriptSource.includes('chaosCharacter.src = active ? chaosCharacter.dataset.chaosSrc : chaosCharacter.dataset.normalSrc'), 'Hero nose must swap the character emote with Chaos Mode.');
-check(styles.includes('--nose-x: 43.8%;\n  --nose-y: 45.4%;\n  --nose-size: 15%;') && styles.includes('--nose-x: 43.8%;\n  --nose-y: 54.2%;\n  --nose-size: 14.5%;') && index.includes('styles.css?v=20260923a') && !styles.includes('honk-label'), 'Hero nose hit frame and stylesheet cache key must stay aligned with both rendered emotes.');
+check(styles.includes('--nose-x: 43.8%;\n  --nose-y: 45.4%;\n  --nose-size: 15%;') && styles.includes('--nose-x: 43.8%;\n  --nose-y: 54.2%;\n  --nose-size: 14.5%;') && index.includes('styles.css?v=20261025a') && !styles.includes('honk-label'), 'Hero nose hit frame and stylesheet cache key must stay aligned with both rendered emotes.');
 check(!index.includes('data-cue-deck') && !index.includes('data-show-cue') && !scriptSource.includes('cueResponses'), 'Disconnected audience-control demo must not be shipped without a real third-party integration.');
-check(index.includes('class="nav-live-link"') && index.includes('class="nav-live-link" href="https://www.twitch.tv/smabblez" data-social="twitch"'), 'Mobile navigation must include a direct Twitch action.');
+check(index.includes('class="nav-live-link" href="#live"'), 'Mobile navigation must lead to equal live-channel choices.');
+check(config?.socials?.kick === 'https://kick.com/smabblez', 'Kick must use the verified /smabblez channel.');
+for (const className of ['hero-actions', 'live-actions']) {
+  const choices = index.match(new RegExp('<div class="' + className + ' platform-choices"[^>]*>([\\s\\S]*?)</div>'))?.[1] || '';
+  check(['twitch', 'kick', 'youtube'].every(key => choices.includes('data-social="' + key + '"')), className + ': all three live choices must be present.');
+  check((choices.match(/class="button button-primary"/g) || []).length === 3, className + ': live choices must have equal button treatment.');
+}
 check(index.includes('data-twitch-schedule') && index.includes('data-schedule-list') && styles.includes('assets/site/stream-schedule-showboard.webp'), 'Twitch-synced show board markup or artwork is missing.');
 check(scriptSource.includes("fetch(siteConfig.schedule?.feed || 'schedule.json'") && scriptSource.includes('renderSchedule') && scriptSource.includes('scheduleClock'), 'Homepage must render its schedule from the refreshed Twitch snapshot.');
 check(index.includes('data-chaos-support') && index.includes('data-chaos-src="assets/emotes/chaos.webp"') && scriptSource.includes('chaosSupportArt.forEach'), 'Chaos Mode must swap supporting emote art as well as the hero.');

@@ -7,6 +7,7 @@ const analyticsSite = window.SMABBLEZ_SITE || {};
 const analyticsEndpoint = analyticsSite.analytics?.endpoint?.trim();
 const socialHosts = {
   twitch: 'twitch.tv',
+  kick: 'kick.com',
   tiktok: 'tiktok.com',
   discord: 'discord.gg',
   spotify: 'open.spotify.com',
