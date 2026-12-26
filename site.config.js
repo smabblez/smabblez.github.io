@@ -25,6 +25,7 @@ window.SMABBLEZ_SITE = {
     youtube: "https://www.youtube.com/@Smabblez"
   },
   content: {
+    artStudio: "https://smabblez-studio.hearty-mug-7885.chatgpt.site/",
     twitchVideos: "https://www.twitch.tv/smabblez/videos?filter=archives&sort=time",
     twitchClips: "https://www.twitch.tv/smabblez/clips?range=all",
     twitchSchedule: "https://www.twitch.tv/smabblez/schedule",
