@@ -146,6 +146,11 @@ const profileImageDimensions = config?.seo?.profileImages?.slice(1).map((url) =>
 check(JSON.stringify(profileImageDimensions) === JSON.stringify([{ width: 1200, height: 900 }, { width: 1200, height: 675 }]), 'Structured 4x3 and 16x9 profile artwork must exist at the reviewed dimensions.');
 check(index.includes('href="https://www.twitch.tv/smabblez/clips?range=all"') && index.includes('data-content="twitchClips"'), 'Homepage must expose the configured Twitch clips URL.');
 check(index.includes('href="https://www.youtube.com/@Smabblez/shorts"') && index.includes('data-content="youtubeShorts"'), 'Homepage must expose the configured YouTube Shorts URL.');
+check(config?.content?.studioShop === config?.content?.artStudio + '#shop', 'The shop must point to the Studio shop section.');
+for (const location of ['nav', 'hero']) {
+  const shop = anchorWithData(index, 'data-track', 'studio-shop-' + location) || '';
+  check(shop.includes('data-content="studioShop"') && shop.includes('href="' + config?.content?.studioShop + '"'), 'Studio shop fallback must match the configured link in the ' + location + '.');
+}
 const configuredMediaKitLinks = [
   ['data-social', 'twitch', config?.socials?.twitch],
   ['data-social', 'kick', config?.socials?.kick],
@@ -270,7 +275,7 @@ check(index.includes('class="cursor-nose"'), 'Nose cursor is missing.');
 check(index.includes('data-honk') && !index.includes('data-chaos-toggle'), 'Chaos Mode must be merged into the hero nose control.');
 check(index.includes('data-normal-src="assets/emotes/hype.webp"') && index.includes('data-chaos-src="assets/emotes/evil.webp"') && !index.includes('data-honk-label'), 'Hero nose must switch between distinct verified emotes without a floating label.');
 check(scriptSource.includes('chaosCharacter.src = active ? chaosCharacter.dataset.chaosSrc : chaosCharacter.dataset.normalSrc'), 'Hero nose must swap the character emote with Chaos Mode.');
-check(styles.includes('--nose-x: 43.8%;\n  --nose-y: 45.4%;\n  --nose-size: 15%;') && styles.includes('--nose-x: 43.8%;\n  --nose-y: 54.2%;\n  --nose-size: 14.5%;') && index.includes('styles.css?v=20261025a') && !styles.includes('honk-label'), 'Hero nose hit frame and stylesheet cache key must stay aligned with both rendered emotes.');
+check(styles.includes('--nose-x: 43.8%;\n  --nose-y: 45.4%;\n  --nose-size: 15%;') && styles.includes('--nose-x: 43.8%;\n  --nose-y: 54.2%;\n  --nose-size: 14.5%;') && index.includes('styles.css?v=20261225a') && !styles.includes('honk-label'), 'Hero nose hit frame and stylesheet cache key must stay aligned with both rendered emotes.');
 check(!index.includes('data-cue-deck') && !index.includes('data-show-cue') && !scriptSource.includes('cueResponses'), 'Disconnected audience-control demo must not be shipped without a real third-party integration.');
 check(index.includes('class="nav-live-link" href="#live"'), 'Mobile navigation must lead to equal live-channel choices.');
 check(config?.socials?.kick === 'https://kick.com/smabblez', 'Kick must use the verified /smabblez channel.');
